@@ -3,6 +3,7 @@ import traceback
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from apps.media_converter.ui.subtitle_window import SubtitleWindow
+from core.updater import schedule_update_check
 
 
 def global_exception_handler(exc_type, exc_value, exc_traceback):
@@ -24,6 +25,7 @@ def main():
     app = QApplication(sys.argv)
     window = SubtitleWindow()
     window.show()
+    schedule_update_check(window)
     sys.exit(app.exec())
 
 

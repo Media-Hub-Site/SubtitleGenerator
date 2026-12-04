@@ -1,4 +1,4 @@
-﻿# -*- mode: python ; coding: utf-8 -*-
+# -*- mode: python ; coding: utf-8 -*-
 import sys
 import os
 
@@ -11,6 +11,7 @@ hidden_imports = [
     'PyQt6.QtGui',
     'PyQt6.QtWidgets',
     'requests',
+    'imageio_ffmpeg',
 ]
 hidden_imports += collect_submodules('apps.media_converter')
 hidden_imports += collect_submodules('core')
@@ -18,6 +19,9 @@ hidden_imports += collect_submodules('core')
 datas = [
     ('assets', 'assets'),
 ]
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],
